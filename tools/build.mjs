@@ -2,7 +2,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parcela, casa } from './siluetas.mjs';
+import { CASA, comoSvg } from '../docs/assets/planta.js';
 
 const web = fileURLToPath(new URL('..', import.meta.url));
 const docs = join(web, 'docs');
@@ -15,6 +15,7 @@ const imagenes = await leer('content/images.json');
 const medidas = {};
 for (const p of Object.keys(imagenes)) medidas[p] = await leer(`docs/assets/img/${p}/medidas.json`);
 
+const casa = comoSvg(CASA);
 const LANGS = ['es', 'en'];
 const RUTAS = {
   es: { inicio: '/', sobre: '/sobre-mi/', proyectos: '/proyectos/', contacto: '/contacto/' },
@@ -31,7 +32,10 @@ function img(proyecto, id, alt, { sizes, eager = false } = {}) {
   const medio = m.anchos[Math.min(1, m.anchos.length - 1)];
   return `<img src="${base}-${medio}.webp" srcset="${m.anchos.map((a) => `${base}-${a}.webp ${a}w`).join(', ')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 }
+// Cada palabra sube por separado al aparecer; el texto sigue siendo texto normal.
+const palabras = (s) => s.split(' ').map((w, i) => `<span class="palabra"><span style="--i:${i}">${w}</span></span>`).join(' ');
 const ratio = (p, id) => (medidas[p][id].w / medidas[p][id].h).toFixed(3);
+const fotoMedia = (p, id) => `/assets/img/${p}/${id}-${medidas[p][id].anchos[Math.min(1, medidas[p][id].anchos.length - 1)]}.webp`;
 const grande = (p, id) => `/assets/img/${p}/${id}-${medidas[p][id].w}.webp`;
 
 const flecha = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -79,10 +83,18 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 ${cuerpo}
 </main>
 <dialog class="menu" id="menu" aria-label="${t.menu}">
+<div class="menu-barra">
+<a class="logo" href="${ruta(lang, 'inicio')}">${marca}<span translate="no">${site.nombre}</span></a>
 <form method="dialog"><button>${t.cerrar}<svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg></button></form>
+</div>
 <nav aria-label="${t.menu}">
-${enlaces.map((e) => `<a class="banda s-${e}" href="${ruta(lang, e)}"${e === seccion ? ' aria-current="true"' : ''}>${t[e]}</a>`).join('\n')}
+${enlaces.map((e, i) => `<a class="boton-menu s-${e}" style="--i:${i}" href="${ruta(lang, e)}"${e === seccion ? ' aria-current="true"' : ''}><span>${t[e]}</span></a>`).join('\n')}
 </nav>
+<ul class="menu-redes">
+<li><a href="mailto:${site.email}">${site.email}</a></li>
+<li><a href="${site.instagram}">Instagram</a></li>
+<li><a href="${site.linkedin}">LinkedIn</a></li>
+</ul>
 </dialog>
 </body>
 </html>
@@ -104,25 +116,25 @@ function pie(lang) {
 function inicio(lang) {
   const t = site.ui[lang];
   const paneles = [
-    { s: 'inicio', h: site.nombre, p: `${t.oficio}. ${t.homeIntro}`, foto: ['refugio', 'exterior'], pos: '32% 50%' },
-    { s: 'sobre', h: t.sobre, p: t.homeSobre, a: t.verSobre, foto: ['retrato', 'retrato'], pos: '50% 12%', mover: 'translate(13%, 6%) scale(1.3)' },
-    { s: 'proyectos', h: t.proyectos, p: t.homeProyectos, a: t.verProyectos, foto: ['ossian', '2027'], pos: '50% 50%' },
-    { s: 'contacto', h: t.contacto, p: t.homeContacto, a: t.verContacto, foto: ['barcelona', '0431'], pos: '50% 50%' },
+    { s: 'inicio', h: site.nombre, p: `${t.oficio}. ${t.homeIntro}`, foto: ['refugio', 'exterior'], foco: '0.32 0.5 1' },
+    { s: 'sobre', h: t.sobre, p: t.homeSobre, a: t.verSobre, foto: ['retrato', 'retrato'], foco: '0.1 0.02 1.3' },
+    { s: 'proyectos', h: t.proyectos, p: t.homeProyectos, a: t.verProyectos, foto: ['ossian', '2027'], foco: '0.5 0.5 1' },
+    { s: 'contacto', h: t.contacto, p: t.homeContacto, a: t.verContacto, foto: ['barcelona', '0431'], foco: '0.5 0.5 1' },
   ];
   return pagina({
     lang, clave: 'inicio', seccion: 'inicio', descripcion: `${t.oficio}. ${t.homeIntro}`,
-    cuerpo: `<div class="escena" aria-hidden="true">
-<div class="parcela">${paneles.map((p, i) => `<div class="capa s-${p.s}${i ? '' : ' activa'}"></div>`).join('')}</div>
-<div class="casa">${paneles.map((p, i) => `<div class="capa${i ? '' : ' activa'}" style="--pos:${p.pos}${p.mover ? `;--mover:${p.mover}` : ''}">${img(...p.foto, '', { sizes: '(max-width: 800px) 90vw, 55vw', eager: !i })}</div>`).join('')}</div>
-</div>
-${paneles.map((p, i) => `<section class="panel" id="panel-${p.s}">
+    cuerpo: `<canvas class="planta" aria-hidden="true"></canvas>
+${paneles.map((p, i) => `<section class="panel s-${p.s}${i ? '' : ' activo'}" data-foto="${fotoMedia(...p.foto)}" data-foco="${p.foco}">
 <div>
-${i ? `<h2><a href="${ruta(lang, p.s)}">${p.h}</a></h2>` : `<h1>${p.h}</h1>`}
+${i ? `<h2><a href="${ruta(lang, p.s)}">${palabras(p.h)}</a></h2>` : `<h1>${palabras(p.h)}</h1>`}
 <p>${p.p}</p>
 ${p.a ? `<a class="enlace" href="${ruta(lang, p.s)}">${p.a}</a>` : ''}
 </div>
-${paneles[i + 1] ? `<a class="bajar" href="#panel-${paneles[i + 1].s}" aria-label="${t.bajar}">${flecha(ABAJO)}</a>` : ''}
-</section>`).join('\n')}`,
+</section>`).join('\n')}
+<div class="mandos" hidden>
+<button type="button" class="siguiente" aria-label="${t.pasar}"><svg class="anillo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="30" pathLength="1"/></svg>${flecha(ABAJO)}</button>
+<button type="button" class="pausa" aria-pressed="false" aria-label="${t.parar}" data-parar="${t.parar}" data-seguir="${t.seguir}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-seguir" d="M8 5l11 7-11 7z"/></svg></button>
+</div>`,
   });
 }
 
@@ -137,9 +149,9 @@ function sobreMi(lang) {
   return pagina({
     lang, clave: 'sobre', seccion: 'sobre', titulo: t.sobre, descripcion: t.descSobre,
     cuerpo: `<div class="cabecera presentacion">
-<div><h1>${t.sobre}</h1>
+<div><h1>${palabras(t.sobre)}</h1>
 <p class="titular">${sobre.titular[lang]}</p></div>
-${img('retrato', 'retrato', t.retratoAlt, { sizes: '(max-width: 800px) 90vw, 38vw', eager: true })}
+<div class="retrato">${img('retrato', 'retrato', t.retratoAlt, { sizes: '(max-width: 800px) 90vw, 42vw', eager: true })}</div>
 </div>
 <div class="prosa margen">${sobre.texto[lang].map((p) => `<p>${p}</p>`).join('\n')}</div>
 <div class="margen curriculo">
@@ -160,15 +172,15 @@ function listado(lang) {
   const t = site.ui[lang];
   return pagina({
     lang, clave: 'proyectos', seccion: 'proyectos', titulo: t.proyectos, descripcion: t.descProyectos,
-    cuerpo: `<div class="cabecera"><h1>${t.proyectos}</h1>
+    cuerpo: `<div class="cabecera"><h1>${palabras(t.proyectos)}</h1>
 <div class="filtros" role="group" aria-label="${t.filtrar}" hidden>
 <button type="button" data-tipo="" aria-pressed="true">${t.todos}</button>
 ${Object.entries(site.categorias).map(([k, c]) => `<button type="button" data-tipo="${k}" aria-pressed="false">${c[lang]}</button>`).join('\n')}
 </div></div>
-<ul class="mosaico" id="proyectos">
+<ul class="amebas" id="proyectos">
 ${proyectos.map((p, i) => {
     const id = imagenes[p.slug][0].id;
-    return `<li data-tipo="${p.categoria}" style="--r:${ratio(p.slug, id)}"><a href="${ruta(lang, p.slug)}">${img(p.slug, id, '', { sizes: '(max-width: 700px) 94vw, 40vw', eager: i < 3 })}<span class="nombre">${p.titulo[lang]}</span></a></li>`;
+    return `<li data-tipo="${p.categoria}" style="--n:${i}"><a href="${ruta(lang, p.slug)}"><span class="forma" style="--foco:${p.foco}">${img(p.slug, id, '', { sizes: '(max-width: 700px) 70vw, 45vw', eager: i < 4 })}<span class="nombre">${p.titulo[lang]}</span></span></a></li>`;
   }).join('\n')}
 </ul>
 ${pie(lang)}`,
@@ -192,7 +204,7 @@ function proyecto(lang, p, sig) {
     lang, clave: p.slug, seccion: 'proyectos', titulo: p.titulo[lang], descripcion: p.texto[lang][0],
     cuerpo: `<article>
 <div class="cabecera ficha">
-<h1>${p.titulo[lang]}</h1>
+<h1>${palabras(p.titulo[lang])}</h1>
 <dl>${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <div class="prosa">${p.texto[lang].map((x) => `<p>${x}</p>`).join('\n')}</div>
 </div>
@@ -220,7 +232,8 @@ function contacto(lang) {
   return pagina({
     lang, clave: 'contacto', seccion: 'contacto', titulo: t.contacto, descripcion: t.descContacto,
     cuerpo: `<div class="cabecera contacto">
-<h1>${t.contacto}</h1>
+<div class="mancha" aria-hidden="true"></div>
+<h1>${palabras(t.contacto)}</h1>
 <p class="titular">${t.contactoIntro}</p>
 <dl>
 <div><dt>${t.email}</dt><dd><a href="mailto:${site.email}">${site.email.replace('@', '<wbr>@')}</a></dd></div>
@@ -260,8 +273,6 @@ await escribir('/404.html', pagina({
 }));
 
 const svg = (vb, d, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${extra}${d}</svg>\n`;
-await escribir('/assets/parcela.svg', svg('60 90 1016 835', parcela));
-await escribir('/assets/casa.svg', svg('60 90 1016 835', `<path d="${casa}"/>`));
 await escribir('/assets/icono.svg', svg('330 122 675 675', `<path d="${casa}"/>`, '<style>path{fill:#000}@media(prefers-color-scheme:dark){path{fill:#fff}}</style>'));
 await escribir('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await escribir('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);

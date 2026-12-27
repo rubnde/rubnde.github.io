@@ -16,6 +16,7 @@ Abre http://localhost:4173. No hace falta instalar nada más que Node.
 | Currículo y presentación | `content/sobre.json` |
 | Email, teléfono, redes y textos de la interfaz | `content/site.json` |
 | Qué imágenes salen y cómo se recortan | `content/images.json` |
+| Ritmo de la portada (`DURACION`, en milisegundos) | `docs/assets/portada.js` |
 | Colores (un degradado por sección), letra y tamaños | `docs/assets/estilos.css` |
 
 Después de cambiar un texto: `npm run build`. No edites a mano los `.html` de `docs/`: se regeneran.

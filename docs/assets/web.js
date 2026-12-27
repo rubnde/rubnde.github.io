@@ -1,22 +1,52 @@
-// Menú a pantalla completa
+import { fondoVivo, quieto } from './degradado.js';
+import { ameba } from './ameba.js';
+
+// Menú: un círculo negro que nace en la esquina
 const menu = document.querySelector('#menu');
-document.querySelector('.abrir-menu').addEventListener('click', (e) => {
+const abrir = document.querySelector('.abrir-menu');
+const circulo = (r) => {
+  const c = abrir.querySelector('svg').getBoundingClientRect();
+  return `circle(${r} at ${c.left + c.width / 2}px ${c.top + c.height / 2}px)`;
+};
+async function cerrarMenu() {
+  if (menu.dataset.cierra) return;
+  menu.dataset.cierra = 'si';
+  if (!quieto) await menu.animate({ clipPath: [circulo('150vmax'), circulo('0px')] }, { duration: 550, easing: 'cubic-bezier(.6, 0, .3, 1)' }).finished;
+  menu.close();
+  delete menu.dataset.cierra;
+}
+abrir.addEventListener('click', (e) => {
   e.preventDefault();
   menu.showModal();
+  if (!quieto) menu.animate({ clipPath: [circulo('0px'), circulo('150vmax')] }, { duration: 900, easing: 'cubic-bezier(.6, 0, .2, 1)' });
 });
+menu.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); cerrarMenu(); });
+menu.addEventListener('cancel', (e) => { e.preventDefault(); cerrarMenu(); });
 
-// Inicio: el degradado y la foto cambian con el panel visible
-const paneles = [...document.querySelectorAll('.panel')];
-if (paneles.length) {
-  const grupos = [...document.querySelectorAll('.parcela, .casa')].map((g) => [...g.children]);
+// Degradados y amebas
+document.querySelectorAll('.cabecera').forEach((e) => fondoVivo(e, { fondo: false, fuerza: 0.95 }));
+document.querySelectorAll('.banda, .mancha').forEach((e) => fondoVivo(e));
+document.querySelectorAll('.mancha, .retrato').forEach((e) => ameba(e));
+document.querySelectorAll('.amebas a').forEach((a) => ameba(a.querySelector('.forma'), { flota: a }));
+
+if (document.querySelector('.planta')) import('./portada.js').then((m) => m.portada());
+
+// Lo que está más abajo aparece al llegar
+if (!quieto) {
   const vigia = new IntersectionObserver((entradas) => {
+    let i = 0;
     for (const { isIntersecting, target } of entradas) {
       if (!isIntersecting) continue;
-      const n = paneles.indexOf(target);
-      grupos.forEach((capas) => capas.forEach((c, i) => c.classList.toggle('activa', i === n)));
+      target.style.transitionDelay = `${Math.min(i++, 5) * 80}ms`;
+      target.classList.add('visto');
+      vigia.unobserve(target);
     }
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  paneles.forEach((p) => vigia.observe(p));
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.bloque h2, .bloque li, .bloque dl > div, .margen.prosa p, .mosaico figure').forEach((e) => {
+    if (e.getBoundingClientRect().top < innerHeight) return;
+    e.classList.add('revela');
+    vigia.observe(e);
+  });
 }
 
 // Proyectos: filtro por tipo, con enlace compartible (?tipo=concursos)
@@ -36,9 +66,17 @@ if (filtros) {
     if (!boton) return;
     const { tipo } = boton.dataset;
     history.replaceState(null, '', tipo ? `?tipo=${tipo}` : location.pathname);
+    const antes = new Map(fichas.filter((f) => !f.hidden).map((f) => [f, f.getBoundingClientRect()]));
+    fichas.forEach((f) => f.getAnimations().forEach((a) => a.cancel()));
     aplicar(tipo);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelector('#proyectos').animate({ opacity: [0, 1] }, { duration: 350, easing: 'ease-out' });
+    if (quieto) return;
+    // Las que siguen se deslizan a su sitio; las nuevas crecen
+    fichas.filter((f) => !f.hidden).forEach((f, i) => {
+      const a = antes.get(f);
+      const b = f.getBoundingClientRect();
+      const desde = a ? `translate(${a.left - b.left}px, ${a.top - b.top}px)` : 'scale(0)';
+      f.animate({ transform: [desde, 'none'] }, { duration: 750, delay: a ? 0 : i * 35, fill: 'backwards', easing: 'cubic-bezier(.3, 1.35, .5, 1)' });
+    });
   });
 }
 
@@ -54,6 +92,7 @@ if (visor) {
     foto.src = enlaces[actual].href;
     foto.alt = enlaces[actual].querySelector('img').alt;
     pie.textContent = foto.alt;
+    if (!quieto) foto.animate({ opacity: [0, 1], transform: ['scale(.97)', 'none'] }, { duration: 350, easing: 'ease-out' });
   };
   enlaces.forEach((a, i) => a.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;

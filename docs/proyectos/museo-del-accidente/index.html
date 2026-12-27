@@ -24,7 +24,7 @@
 <body class="s-proyectos">
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="barra">
-<a class="logo" href="/"><svg class="marca" viewBox="340 120 655 680" width="34" height="35" aria-hidden="true"><path d="M864.9 147.7Q899 131 915.1 165.4L978.6 301.2Q993 332 961.5 344.8L905.4 367.7Q885 376 863.3 372.2L825.9 365.7Q816 364 816.7 374.0L820.5 429.0Q821 437 827.2 442.0L973.6 560.9Q986 571 985.4 587.0L980.9 701.0Q980 723 958.1 721.2L803.9 708.9Q768 706 765.9 670.1L763.3 625.0Q762 603 741.4 610.7L670.0 637.4Q655 643 658.6 658.6L675.9 732.9Q684 768 648.1 771.1L449.9 788.3Q430 790 418.4 773.7L359.7 690.9Q347 673 363.7 658.6L651.7 410.6Q657 406 654.6 399.4L620.5 305.0Q609 273 639.5 258.0Z"/></svg><span translate="no">Rubén de la Torre</span></a>
+<a class="logo" href="/"><svg class="marca" viewBox="340 120 655 680" width="34" height="35" aria-hidden="true"><path d="M855.9 152.1Q899.0 131.0 919.3 174.5L974.4 292.1Q993.0 332.0 952.3 348.6L909.1 366.2Q885.0 376.0 859.4 371.5L829.8 366.4Q816.0 364.0 817.0 378.0L820.0 423.0Q821.0 437.0 831.9 445.8L967.4 555.9Q986.0 571.0 985.1 595.0L981.2 693.0Q980.0 723.0 950.1 720.6L811.9 709.5Q768.0 706.0 765.4 662.1L763.6 631.0Q762.0 603.0 735.8 612.8L677.5 634.6Q655.0 643.0 660.4 666.4L674.1 725.1Q684.0 768.0 640.2 771.8L459.9 787.4Q430.0 790.0 412.6 765.5L364.4 697.5Q347.0 673.0 369.7 653.4L646.4 415.1Q657.0 406.0 652.2 392.8L623.3 312.5Q609.0 273.0 646.7 254.5Z"/></svg><span translate="no">Rubén de la Torre</span></a>
 <nav class="barra-nav" aria-label="Menú">
 <a class="idioma" href="/en/projects/museo-del-accidente/" lang="en" hreflang="en">English</a>
 <a class="abrir-menu" href="#menu" aria-haspopup="dialog">Menú<svg viewBox="0 0 32 24" width="32" height="24" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 3h32M0 12h32M0 21h32"/></svg></a>
@@ -33,7 +33,7 @@
 <main id="contenido" tabindex="-1">
 <article>
 <div class="cabecera ficha">
-<h1>Museo del accidente</h1>
+<h1><span class="palabra"><span style="--i:0">Museo</span></span> <span class="palabra"><span style="--i:1">del</span></span> <span class="palabra"><span style="--i:2">accidente</span></span></h1>
 <dl><div><dt>Año</dt><dd>2021</dd></div><div><dt>Lugar</dt><dd>Parque Yoyogi, Tokio</dd></div><div><dt>Tipo</dt><dd>Trabajos de universidad</dd></div><div><dt>Contexto</dt><dd>Proyectos V</dd></div></dl>
 <div class="prosa"><p>Un accidente altera la marcha prevista de las cosas. El museo lo muestra dentro de una caja translúcida que deja adivinar luces y sombras: para entender el interior hay que entrar.</p>
 <p>El recorrido, por grandes tubos de hormigón que cruzan el vacío, es un camino hacia la aceptación y hacia la cara B de cada avance.</p></div>
@@ -69,13 +69,21 @@
 </dialog>
 </main>
 <dialog class="menu" id="menu" aria-label="Menú">
+<div class="menu-barra">
+<a class="logo" href="/"><svg class="marca" viewBox="340 120 655 680" width="34" height="35" aria-hidden="true"><path d="M855.9 152.1Q899.0 131.0 919.3 174.5L974.4 292.1Q993.0 332.0 952.3 348.6L909.1 366.2Q885.0 376.0 859.4 371.5L829.8 366.4Q816.0 364.0 817.0 378.0L820.0 423.0Q821.0 437.0 831.9 445.8L967.4 555.9Q986.0 571.0 985.1 595.0L981.2 693.0Q980.0 723.0 950.1 720.6L811.9 709.5Q768.0 706.0 765.4 662.1L763.6 631.0Q762.0 603.0 735.8 612.8L677.5 634.6Q655.0 643.0 660.4 666.4L674.1 725.1Q684.0 768.0 640.2 771.8L459.9 787.4Q430.0 790.0 412.6 765.5L364.4 697.5Q347.0 673.0 369.7 653.4L646.4 415.1Q657.0 406.0 652.2 392.8L623.3 312.5Q609.0 273.0 646.7 254.5Z"/></svg><span translate="no">Rubén de la Torre</span></a>
 <form method="dialog"><button>Cerrar<svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg></button></form>
+</div>
 <nav aria-label="Menú">
-<a class="banda s-inicio" href="/">Inicio</a>
-<a class="banda s-sobre" href="/sobre-mi/">Sobre mí</a>
-<a class="banda s-proyectos" href="/proyectos/" aria-current="true">Proyectos</a>
-<a class="banda s-contacto" href="/contacto/">Contacto</a>
+<a class="boton-menu s-inicio" style="--i:0" href="/"><span>Inicio</span></a>
+<a class="boton-menu s-sobre" style="--i:1" href="/sobre-mi/"><span>Sobre mí</span></a>
+<a class="boton-menu s-proyectos" style="--i:2" href="/proyectos/" aria-current="true"><span>Proyectos</span></a>
+<a class="boton-menu s-contacto" style="--i:3" href="/contacto/"><span>Contacto</span></a>
 </nav>
+<ul class="menu-redes">
+<li><a href="mailto:rubendelatorrearq@gmail.com">rubendelatorrearq@gmail.com</a></li>
+<li><a href="https://www.instagram.com/rubn_de/">Instagram</a></li>
+<li><a href="https://www.linkedin.com/in/rub%C3%A9n-de-la-torre-herrero-0620b82a6/">LinkedIn</a></li>
+</ul>
 </dialog>
 </body>
 </html>
