@@ -1,0 +1,145 @@
+{
+  "retrato": [
+    {"id": "retrato", "src": "FOTO DNI/_MG_2559.JPG"}
+  ],
+  "hotel-escuela": [
+    {"id": "aerea", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 31, "crop": [0.022, 0.048, 0.978, 0.925]},
+    {"id": "interior", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 32, "crop": [0.022, 0.048, 0.978, 0.925]},
+    {"id": "implantacion", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 14, "crop": [0.022, 0.048, 0.978, 0.925]},
+    {"id": "axonometria", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 30, "crop": [0.022, 0.048, 0.978, 0.925]},
+    {"id": "planta-hotel", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 18, "crop": [0.022, 0.048, 0.978, 0.925]},
+    {"id": "secciones-hotel", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 19, "crop": [0, 0.048, 1, 0.925]},
+    {"id": "planta-escuela", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 20, "crop": [0.022, 0.048, 0.978, 0.925]},
+    {"id": "secciones-escuela", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 21, "crop": [0, 0.048, 1, 0.925]},
+    {"id": "detalle", "src": "PROYECTOS/230911 TFM/Versión muy muy reducida.pdf", "page": 27, "crop": [0, 0.03, 1, 0.94]}
+  ],
+  "escuela-de-musicales": [
+    {"id": "axonometria", "src": "PROYECTOS/ESCUELA DE MUSICALES/Entrega proyectos VI12.png", "crop": [0.02, 0.025, 0.98, 0.945]},
+    {"id": "aula-danza", "src": "PROYECTOS/ESCUELA DE MUSICALES/l3.pdf", "crop": [0.06, 0.2085, 0.486, 0.370]},
+    {"id": "caja-escenica", "src": "PROYECTOS/ESCUELA DE MUSICALES/l3.pdf", "crop": [0.505, 0.2085, 0.937, 0.370]},
+    {"id": "plaza", "src": "PROYECTOS/ESCUELA DE MUSICALES/l1.pdf", "crop": [0.356, 0.374, 0.642, 0.484]},
+    {"id": "patio-ingles", "src": "PROYECTOS/ESCUELA DE MUSICALES/l1.pdf", "crop": [0.652, 0.374, 0.94, 0.484]},
+    {"id": "implantacion", "src": "PROYECTOS/ESCUELA DE MUSICALES/Entrega proyectos VI4.png"},
+    {"id": "secciones", "src": "PROYECTOS/ESCUELA DE MUSICALES/Entrega proyectos VI8.png"},
+    {"id": "plantas", "src": "PROYECTOS/ESCUELA DE MUSICALES/Entrega proyectos VI7.png"},
+    {"id": "mobiliario", "src": "PROYECTOS/ESCUELA DE MUSICALES/l3.pdf", "crop": [0.055, 0.068, 0.945, 0.187]},
+    {"id": "estructura", "src": "PROYECTOS/ESCUELA DE MUSICALES/Entrega proyectos VI6.png"}
+  ],
+  "museo-del-accidente": [
+    {"id": "seccion", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 9, "crop": [0.13, 0.08, 0.97, 0.63]},
+    {"id": "exterior", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 12, "crop": [0.145, 0.6, 0.465, 0.818]},
+    {"id": "interior", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 12, "crop": [0.55, 0.6, 0.86, 0.818]},
+    {"id": "volumen", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 1, "crop": [0.15, 0.69, 0.92, 0.79]},
+    {"id": "planta-primera", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 4, "crop": [0.12, 0.09, 0.98, 0.615]},
+    {"id": "planta-segunda", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 5, "crop": [0.12, 0.09, 0.98, 0.615]},
+    {"id": "seccion-2", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 10, "crop": [0.1, 0.08, 0.97, 0.63]},
+    {"id": "alzados", "src": "PROYECTOS/MUSEO DEL ACCIDENTE/ENTREGA FINAL.pdf", "page": 11, "crop": [0.03, 0.08, 0.97, 0.79]}
+  ],
+  "habitar-la-diferencia": [
+    {"id": "desde-el-lago", "src": "PROYECTOS/HABITAR LA DIFERENCIA/Entrega final/3.pdf", "crop": [0.5395, 0.095, 0.944, 0.459]},
+    {"id": "patio", "src": "PROYECTOS/HABITAR LA DIFERENCIA/Entrega final/3.pdf", "crop": [0.5395, 0.573, 0.944, 0.897]},
+    {"id": "seccion", "src": "PROYECTOS/HABITAR LA DIFERENCIA/Entrega final/3.pdf", "crop": [0.02, 0.07, 0.49, 0.92]},
+    {"id": "idea", "src": "PROYECTOS/HABITAR LA DIFERENCIA/Entrega final/1.pdf", "crop": [0.045, 0.80, 0.955, 0.915]},
+    {"id": "planos", "src": "PROYECTOS/HABITAR LA DIFERENCIA/Entrega final/2.pdf", "crop": [0, 0, 1, 0.975]}
+  ],
+  "habitar-el-espacio-compartido": [
+    {"id": "comedor", "src": "PROYECTOS/HABITAR EL ESPACIO COMPARTIO/Entrega final.pdf", "page": 4, "crop": [0.038, 0.283, 0.952, 0.595]},
+    {"id": "patio", "src": "PROYECTOS/HABITAR EL ESPACIO COMPARTIO/Entrega final.pdf", "page": 4, "crop": [0.038, 0.625, 0.949, 0.922]},
+    {"id": "planta-exterior", "src": "PROYECTOS/HABITAR EL ESPACIO COMPARTIO/Entrega final.pdf", "page": 2, "crop": [0.05, 0.385, 0.985, 0.925]},
+    {"id": "axonometria", "src": "PROYECTOS/HABITAR EL ESPACIO COMPARTIO/Entrega final.pdf", "page": 1, "crop": [0.23, 0, 1, 0.74]},
+    {"id": "planta", "src": "PROYECTOS/HABITAR EL ESPACIO COMPARTIO/Entrega final.pdf", "page": 3, "crop": [0, 0, 1, 0.6]},
+    {"id": "secciones", "src": "PROYECTOS/HABITAR EL ESPACIO COMPARTIO/Entrega final.pdf", "page": 3, "crop": [0, 0.65, 1, 0.93]}
+  ],
+  "tienda-upv": [
+    {"id": "interior", "src": "PROYECTOS/221220 TIENDA UPV/FIN..pdf", "page": 2, "crop": [0.034, 0.025, 0.966, 0.338]},
+    {"id": "fachada", "src": "PROYECTOS/221220 TIENDA UPV/FIN..pdf", "page": 1, "crop": [0.034, 0.685, 0.966, 0.967]},
+    {"id": "seccion", "src": "PROYECTOS/221220 TIENDA UPV/FIN..pdf", "page": 2, "crop": [0.03, 0.74, 0.97, 0.967]},
+    {"id": "planta", "src": "PROYECTOS/221220 TIENDA UPV/FIN..pdf", "page": 1, "crop": [0.034, 0.291, 0.966, 0.568]},
+    {"id": "piezas", "src": "PROYECTOS/221220 TIENDA UPV/FIN..pdf", "page": 1, "crop": [0.03, 0.575, 0.97, 0.675]}
+  ],
+  "refugio-para-ninos": [
+    {"id": "porche", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI7.png", "crop": [0.512, 0.035, 0.975, 0.472]},
+    {"id": "alzado-oeste", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI3.png", "crop": [0.0245, 0.692, 0.975, 0.946]},
+    {"id": "comedor", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI7.png", "crop": [0.512, 0.508, 0.975, 0.946]},
+    {"id": "detalle", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI7.png", "crop": [0.024, 0.035, 0.487, 0.946]},
+    {"id": "axonometria", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI5.png", "crop": [0.02, 0.02, 0.98, 0.945]},
+    {"id": "planta", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI3.png", "crop": [0.0245, 0.15, 0.975, 0.5]},
+    {"id": "emplazamiento", "src": "PROYECTOS/220410 REFUGIO PARA NIÑOS/Entrega proyectos VI2.png", "crop": [0.415, 0.035, 0.975, 0.946]}
+  ],
+  "refugio": [
+    {"id": "exterior", "src": "PROYECTOS/220518 REFUGIO/Entrega resumen.png", "crop": [0.157, 0.609, 0.877, 0.974]},
+    {"id": "espacio-vital", "src": "PROYECTOS/220518 REFUGIO/Entrega resumen2.png", "crop": [0.035, 0.049, 0.471, 0.356]},
+    {"id": "planta-baja", "src": "PROYECTOS/220518 REFUGIO/Entrega resumen2.png", "crop": [0.53, 0.049, 0.966, 0.356]},
+    {"id": "seccion", "src": "PROYECTOS/220518 REFUGIO/Entrega resumen2.png", "crop": [0.247, 0.512, 0.967, 0.976]},
+    {"id": "sentidos", "src": "PROYECTOS/220518 REFUGIO/Entrega resumen2.png", "crop": [0.03, 0.385, 0.98, 0.485]},
+    {"id": "plantas", "src": "PROYECTOS/220518 REFUGIO/Entrega resumen.png", "crop": [0.355, 0.225, 0.98, 0.59]}
+  ],
+  "barcelona": [
+    {"id": "0428", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0428.jpg"},
+    {"id": "0430", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0430.jpg"},
+    {"id": "0431", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0431.jpg"},
+    {"id": "0389", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0389.jpg"},
+    {"id": "0432", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0432.jpg"},
+    {"id": "0417", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0417.jpg"},
+    {"id": "0398", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0398.jpg"},
+    {"id": "0415", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0415.jpg"},
+    {"id": "0420", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0420.jpg"},
+    {"id": "0456", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0456.jpg"},
+    {"id": "0453", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0453.jpg"},
+    {"id": "0424", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0424.jpg"},
+    {"id": "0459", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0459.jpg"},
+    {"id": "0460", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0460.jpg"},
+    {"id": "0486", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0486.jpg"},
+    {"id": "0495", "src": "PROYECTOS/230128 BARCELONA/editadas/_MG_0495.jpg"}
+  ],
+  "ossian": [
+    {"id": "1984", "src": "PROYECTOS/240320 OSSIAN/IMG_1984.jpg"},
+    {"id": "2027", "src": "PROYECTOS/240320 OSSIAN/IMG_2027.jpg"},
+    {"id": "1689", "src": "PROYECTOS/240320 OSSIAN/IMG_1689.jpg"},
+    {"id": "1948", "src": "PROYECTOS/240320 OSSIAN/_MG_1948.jpg"},
+    {"id": "1822", "src": "PROYECTOS/240320 OSSIAN/IMG_1822.jpg"},
+    {"id": "1826", "src": "PROYECTOS/240320 OSSIAN/IMG_1826.jpg"},
+    {"id": "1976", "src": "PROYECTOS/240320 OSSIAN/IMG_1976.jpg"},
+    {"id": "1975", "src": "PROYECTOS/240320 OSSIAN/_MG_1975.jpg"},
+    {"id": "1973", "src": "PROYECTOS/240320 OSSIAN/_MG_1973.jpg"},
+    {"id": "1694", "src": "PROYECTOS/240320 OSSIAN/IMG_1694.jpg"},
+    {"id": "2010", "src": "PROYECTOS/240320 OSSIAN/IMG_2010.jpg"},
+    {"id": "2012", "src": "PROYECTOS/240320 OSSIAN/IMG_2012.jpg"},
+    {"id": "1654", "src": "PROYECTOS/240320 OSSIAN/_MG_1654.jpg"},
+    {"id": "1673", "src": "PROYECTOS/240320 OSSIAN/_MG_1673.jpg"},
+    {"id": "1868", "src": "PROYECTOS/240320 OSSIAN/_MG_1868.jpg"},
+    {"id": "1938", "src": "PROYECTOS/240320 OSSIAN/_MG_1938.jpg"}
+  ],
+  "anillos": [
+    {"id": "2868", "src": "PROYECTOS/250412 ANILLOS/_MG_2868.jpg"},
+    {"id": "2888", "src": "PROYECTOS/250412 ANILLOS/_MG_2888.jpg"},
+    {"id": "2843", "src": "PROYECTOS/250412 ANILLOS/_MG_2843.jpg"},
+    {"id": "2850", "src": "PROYECTOS/250412 ANILLOS/_MG_2850.jpg"},
+    {"id": "2774", "src": "PROYECTOS/250412 ANILLOS/_MG_2774.jpg"},
+    {"id": "2788", "src": "PROYECTOS/250412 ANILLOS/_MG_2788.jpg"},
+    {"id": "2855", "src": "PROYECTOS/250412 ANILLOS/_MG_2855.jpg"},
+    {"id": "2797", "src": "PROYECTOS/250412 ANILLOS/_MG_2797.jpg"},
+    {"id": "2803", "src": "PROYECTOS/250412 ANILLOS/_MG_2803.jpg"},
+    {"id": "2733", "src": "PROYECTOS/250412 ANILLOS/_MG_2733.jpg"},
+    {"id": "2718", "src": "PROYECTOS/250412 ANILLOS/_MG_2718.jpg"},
+    {"id": "2741", "src": "PROYECTOS/250412 ANILLOS/_MG_2741.jpg"},
+    {"id": "2749", "src": "PROYECTOS/250412 ANILLOS/_MG_2749.jpg"},
+    {"id": "2876", "src": "PROYECTOS/250412 ANILLOS/_MG_2876.jpg"},
+    {"id": "2897", "src": "PROYECTOS/250412 ANILLOS/_MG_2897.jpg"},
+    {"id": "2900", "src": "PROYECTOS/250412 ANILLOS/_MG_2900.jpg"}
+  ],
+  "juego-de-sillas": [
+    {"id": "9", "src": "PROYECTOS/210811 JUEGO DE SILLAS/9.jpg"},
+    {"id": "4", "src": "PROYECTOS/210811 JUEGO DE SILLAS/4.jpg"},
+    {"id": "1", "src": "PROYECTOS/210811 JUEGO DE SILLAS/1.jpg"},
+    {"id": "12", "src": "PROYECTOS/210811 JUEGO DE SILLAS/12.jpg"},
+    {"id": "5", "src": "PROYECTOS/210811 JUEGO DE SILLAS/5.jpg"},
+    {"id": "11", "src": "PROYECTOS/210811 JUEGO DE SILLAS/11.jpg"},
+    {"id": "3", "src": "PROYECTOS/210811 JUEGO DE SILLAS/3.jpg"},
+    {"id": "10", "src": "PROYECTOS/210811 JUEGO DE SILLAS/10.jpg"},
+    {"id": "13", "src": "PROYECTOS/210811 JUEGO DE SILLAS/13.jpg"},
+    {"id": "7", "src": "PROYECTOS/210811 JUEGO DE SILLAS/7.jpg"},
+    {"id": "8", "src": "PROYECTOS/210811 JUEGO DE SILLAS/8.jpg"},
+    {"id": "6", "src": "PROYECTOS/210811 JUEGO DE SILLAS/6.jpg"}
+  ]
+}

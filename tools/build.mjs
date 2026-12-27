@@ -1,0 +1,269 @@
+// Genera las páginas HTML de docs/ a partir de content/. Sin dependencias.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parcela, casa } from './siluetas.mjs';
+
+const web = fileURLToPath(new URL('..', import.meta.url));
+const docs = join(web, 'docs');
+const leer = async (f) => JSON.parse(await readFile(join(web, f), 'utf8'));
+
+const site = await leer('content/site.json');
+const sobre = await leer('content/sobre.json');
+const proyectos = await leer('content/proyectos.json');
+const imagenes = await leer('content/images.json');
+const medidas = {};
+for (const p of Object.keys(imagenes)) medidas[p] = await leer(`docs/assets/img/${p}/medidas.json`);
+
+const LANGS = ['es', 'en'];
+const RUTAS = {
+  es: { inicio: '/', sobre: '/sobre-mi/', proyectos: '/proyectos/', contacto: '/contacto/' },
+  en: { inicio: '/en/', sobre: '/en/about/', proyectos: '/en/projects/', contacto: '/en/contact/' },
+};
+const ruta = (lang, clave) => RUTAS[lang][clave] ?? `${RUTAS[lang].proyectos}${clave}/`;
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function img(proyecto, id, alt, { sizes, eager = false } = {}) {
+  const m = medidas[proyecto]?.[id];
+  if (!m) throw new Error(`Falta la imagen ${proyecto}/${id}: ejecuta tools/imagenes.py`);
+  const base = `/assets/img/${proyecto}/${id}`;
+  const medio = m.anchos[Math.min(1, m.anchos.length - 1)];
+  return `<img src="${base}-${medio}.webp" srcset="${m.anchos.map((a) => `${base}-${a}.webp ${a}w`).join(', ')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+}
+const ratio = (p, id) => (medidas[p][id].w / medidas[p][id].h).toFixed(3);
+const grande = (p, id) => `/assets/img/${p}/${id}-${medidas[p][id].w}.webp`;
+
+const flecha = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="${d}"/></svg>`;
+const ABAJO = 'M12 4v16M5 13l7 7 7-7';
+const marca = `<svg class="marca" viewBox="340 120 655 680" width="34" height="35" aria-hidden="true"><path d="${casa}"/></svg>`;
+
+function pagina({ lang, clave, seccion, titulo, descripcion, cuerpo, imagen = '/assets/og.jpg', noindex = false }) {
+  const t = site.ui[lang];
+  const otro = lang === 'es' ? 'en' : 'es';
+  const titular = titulo ? `${titulo} | ${site.nombre}` : `${site.nombre}, ${t.oficio.toLowerCase().replace('valladolid', 'Valladolid').replace('spain', 'Spain')}`;
+  const url = (l) => site.url + ruta(l, clave);
+  const enlaces = ['inicio', 'sobre', 'proyectos', 'contacto'];
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titular)}</title>
+<meta name="description" content="${esc(descripcion)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(lang)}">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${url('es')}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(titular)}">
+<meta property="og:description" content="${esc(descripcion)}">
+<meta property="og:url" content="${url(lang)}">
+<meta property="og:image" content="${site.url}${imagen}">
+<meta name="twitter:card" content="summary_large_image">`}
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilos.css">
+<script src="/assets/web.js" type="module"></script>
+</head>
+<body class="s-${seccion}">
+<a class="saltar" href="#contenido">${t.saltar}</a>
+<header class="barra">
+<a class="logo" href="${ruta(lang, 'inicio')}">${marca}<span translate="no">${site.nombre}</span></a>
+<nav class="barra-nav" aria-label="${t.menu}">
+<a class="idioma" href="${noindex ? RUTAS[otro].inicio : ruta(otro, clave)}" lang="${otro}" hreflang="${otro}">${t.idioma}</a>
+<a class="abrir-menu" href="#menu" aria-haspopup="dialog">${t.menu}<svg viewBox="0 0 32 24" width="32" height="24" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 3h32M0 12h32M0 21h32"/></svg></a>
+</nav>
+</header>
+<main id="contenido" tabindex="-1">
+${cuerpo}
+</main>
+<dialog class="menu" id="menu" aria-label="${t.menu}">
+<form method="dialog"><button>${t.cerrar}<svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg></button></form>
+<nav aria-label="${t.menu}">
+${enlaces.map((e) => `<a class="banda s-${e}" href="${ruta(lang, e)}"${e === seccion ? ' aria-current="true"' : ''}>${t[e]}</a>`).join('\n')}
+</nav>
+</dialog>
+</body>
+</html>
+`;
+}
+
+function pie(lang) {
+  const t = site.ui[lang];
+  return `<footer class="pie">
+<p>${site.nombreCompleto}</p>
+<ul>
+<li><a href="mailto:${site.email}">${t.email}</a></li>
+<li><a href="${site.linkedin}">LinkedIn</a></li>
+<li><a href="${site.instagram}">Instagram</a></li>
+</ul>
+</footer>`;
+}
+
+function inicio(lang) {
+  const t = site.ui[lang];
+  const paneles = [
+    { s: 'inicio', h: site.nombre, p: `${t.oficio}. ${t.homeIntro}`, foto: ['refugio', 'exterior'], pos: '32% 50%' },
+    { s: 'sobre', h: t.sobre, p: t.homeSobre, a: t.verSobre, foto: ['retrato', 'retrato'], pos: '50% 12%', mover: 'translate(13%, 6%) scale(1.3)' },
+    { s: 'proyectos', h: t.proyectos, p: t.homeProyectos, a: t.verProyectos, foto: ['ossian', '2027'], pos: '50% 50%' },
+    { s: 'contacto', h: t.contacto, p: t.homeContacto, a: t.verContacto, foto: ['barcelona', '0431'], pos: '50% 50%' },
+  ];
+  return pagina({
+    lang, clave: 'inicio', seccion: 'inicio', descripcion: `${t.oficio}. ${t.homeIntro}`,
+    cuerpo: `<div class="escena" aria-hidden="true">
+<div class="parcela">${paneles.map((p, i) => `<div class="capa s-${p.s}${i ? '' : ' activa'}"></div>`).join('')}</div>
+<div class="casa">${paneles.map((p, i) => `<div class="capa${i ? '' : ' activa'}" style="--pos:${p.pos}${p.mover ? `;--mover:${p.mover}` : ''}">${img(...p.foto, '', { sizes: '(max-width: 800px) 90vw, 55vw', eager: !i })}</div>`).join('')}</div>
+</div>
+${paneles.map((p, i) => `<section class="panel" id="panel-${p.s}">
+<div>
+${i ? `<h2><a href="${ruta(lang, p.s)}">${p.h}</a></h2>` : `<h1>${p.h}</h1>`}
+<p>${p.p}</p>
+${p.a ? `<a class="enlace" href="${ruta(lang, p.s)}">${p.a}</a>` : ''}
+</div>
+${paneles[i + 1] ? `<a class="bajar" href="#panel-${paneles[i + 1].s}" aria-label="${t.bajar}">${flecha(ABAJO)}</a>` : ''}
+</section>`).join('\n')}`,
+  });
+}
+
+function lista(lang, titulo, items) {
+  return `<section class="bloque"><h2>${titulo}</h2><ol>
+${items.map((i) => `<li><span class="fecha">${i.fecha}</span><div><h3>${i.titulo[lang]}</h3>${i.detalle[lang].map((d) => `<p>${d}</p>`).join('')}</div></li>`).join('\n')}
+</ol></section>`;
+}
+
+function sobreMi(lang) {
+  const t = site.ui[lang];
+  return pagina({
+    lang, clave: 'sobre', seccion: 'sobre', titulo: t.sobre, descripcion: t.descSobre,
+    cuerpo: `<div class="cabecera presentacion">
+<div><h1>${t.sobre}</h1>
+<p class="titular">${sobre.titular[lang]}</p></div>
+${img('retrato', 'retrato', t.retratoAlt, { sizes: '(max-width: 800px) 90vw, 38vw', eager: true })}
+</div>
+<div class="prosa margen">${sobre.texto[lang].map((p) => `<p>${p}</p>`).join('\n')}</div>
+<div class="margen curriculo">
+${lista(lang, t.experiencia, sobre.experiencia)}
+${lista(lang, t.formacion, sobre.formacion)}
+${lista(lang, t.premios, sobre.premios)}
+${lista(lang, t.cursos, sobre.cursos)}
+${lista(lang, t.voluntariado, sobre.voluntariado)}
+<section class="bloque"><h2>${t.software}</h2><dl>${sobre.software.map((s) => `<div><dt>${s[lang]}</dt><dd>${s.lista}</dd></div>`).join('')}</dl></section>
+<section class="bloque"><h2>${t.idiomas}</h2><dl>${sobre.idiomas.map((s) => `<div><dt>${s[lang]}</dt><dd>${s.nivel[lang]}</dd></div>`).join('')}</dl></section>
+</div>
+<a class="banda s-proyectos" href="${ruta(lang, 'proyectos')}">${t.verProyectos}</a>
+${pie(lang)}`,
+  });
+}
+
+function listado(lang) {
+  const t = site.ui[lang];
+  return pagina({
+    lang, clave: 'proyectos', seccion: 'proyectos', titulo: t.proyectos, descripcion: t.descProyectos,
+    cuerpo: `<div class="cabecera"><h1>${t.proyectos}</h1>
+<div class="filtros" role="group" aria-label="${t.filtrar}" hidden>
+<button type="button" data-tipo="" aria-pressed="true">${t.todos}</button>
+${Object.entries(site.categorias).map(([k, c]) => `<button type="button" data-tipo="${k}" aria-pressed="false">${c[lang]}</button>`).join('\n')}
+</div></div>
+<ul class="mosaico" id="proyectos">
+${proyectos.map((p, i) => {
+    const id = imagenes[p.slug][0].id;
+    return `<li data-tipo="${p.categoria}" style="--r:${ratio(p.slug, id)}"><a href="${ruta(lang, p.slug)}">${img(p.slug, id, '', { sizes: '(max-width: 700px) 94vw, 40vw', eager: i < 3 })}<span class="nombre">${p.titulo[lang]}</span></a></li>`;
+  }).join('\n')}
+</ul>
+${pie(lang)}`,
+  });
+}
+
+function proyecto(lang, p, sig) {
+  const t = site.ui[lang];
+  const datos = [
+    [t.anio, p.anio], [t.lugar, p.lugar?.[lang]], [t.tipo, site.categorias[p.categoria][lang]],
+    [t.marco, p.marco?.[lang]], [t.equipo, p.equipo],
+  ].filter(([, v]) => v);
+  const idx = lang === 'es' ? 0 : 1;
+  const figura = ({ id }, portada) => {
+    const texto = p.fotos[id][idx];
+    const dibujo = p.categoria === 'universidad' || p.categoria === 'concursos';
+    return `<figure${portada ? ' class="portada"' : ''} style="--r:${ratio(p.slug, id)}"><a href="${grande(p.slug, id)}" data-visor aria-label="${t.ampliar}: ${esc(texto)}">${img(p.slug, id, texto, { sizes: portada ? '96vw' : '(max-width: 700px) 94vw, 60vw', eager: portada })}</a>${dibujo ? `<figcaption>${texto}</figcaption>` : ''}</figure>`;
+  };
+  const [primera, ...resto] = imagenes[p.slug];
+  return pagina({
+    lang, clave: p.slug, seccion: 'proyectos', titulo: p.titulo[lang], descripcion: p.texto[lang][0],
+    cuerpo: `<article>
+<div class="cabecera ficha">
+<h1>${p.titulo[lang]}</h1>
+<dl>${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<div class="prosa">${p.texto[lang].map((x) => `<p>${x}</p>`).join('\n')}</div>
+</div>
+<div class="mosaico grande">
+${figura(primera, Number(ratio(p.slug, primera.id)) > 1.2)}
+${resto.map((i) => figura(i, false)).join('\n')}
+</div>
+</article>
+<nav class="tras-proyecto">
+<a class="volver" href="${ruta(lang, 'proyectos')}">${t.volver}</a>
+<a class="banda s-proyectos" href="${ruta(lang, sig.slug)}"><small>${t.siguiente}</small>${sig.titulo[lang]}</a>
+</nav>
+${pie(lang)}
+<dialog class="visor" aria-label="${t.visor}">
+<form method="dialog"><button>${t.cerrar}</button></form>
+<button type="button" data-paso="-1" aria-label="${t.anterior}">${flecha('M20 12H4M11 5l-7 7 7 7')}</button>
+<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+<button type="button" data-paso="1" aria-label="${t.posterior}">${flecha('M4 12h16M13 5l7 7-7 7')}</button>
+</dialog>`,
+  });
+}
+
+function contacto(lang) {
+  const t = site.ui[lang];
+  return pagina({
+    lang, clave: 'contacto', seccion: 'contacto', titulo: t.contacto, descripcion: t.descContacto,
+    cuerpo: `<div class="cabecera contacto">
+<h1>${t.contacto}</h1>
+<p class="titular">${t.contactoIntro}</p>
+<dl>
+<div><dt>${t.email}</dt><dd><a href="mailto:${site.email}">${site.email.replace('@', '<wbr>@')}</a></dd></div>
+<div><dt>${t.telefono}</dt><dd><a href="tel:${site.telefono.replace(/ /g, '')}">${site.telefono}</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="${site.linkedin}">Rubén de la Torre Herrero</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="${site.instagram}">@rubn_de</a></dd></div>
+</dl>
+</div>`,
+  });
+}
+
+async function escribir(url, contenido) {
+  const f = join(docs, url.endsWith('/') ? `${url}index.html` : url);
+  await mkdir(dirname(f), { recursive: true });
+  await writeFile(f, contenido);
+}
+
+// Solo se borran las carpetas que genera este script.
+for (const d of ['en', 'proyectos', 'sobre-mi', 'contacto']) await rm(join(docs, d), { recursive: true, force: true });
+
+const urls = [];
+for (const lang of LANGS) {
+  const paginas = [
+    ['inicio', inicio(lang)], ['sobre', sobreMi(lang)], ['proyectos', listado(lang)], ['contacto', contacto(lang)],
+    ...proyectos.map((p, i) => [p.slug, proyecto(lang, p, proyectos[(i + 1) % proyectos.length])]),
+  ];
+  for (const [clave, html] of paginas) {
+    await escribir(ruta(lang, clave), html);
+    urls.push(site.url + ruta(lang, clave));
+  }
+}
+
+const t = site.ui.es;
+await escribir('/404.html', pagina({
+  lang: 'es', clave: 'inicio', seccion: 'inicio', titulo: t.noTitulo, descripcion: t.noTexto, noindex: true,
+  cuerpo: `<div class="cabecera contacto"><h1>${t.noTitulo}</h1><p class="titular">${t.noTexto}</p><a class="enlace" href="/proyectos/">${t.verProyectos}</a></div>`,
+}));
+
+const svg = (vb, d, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${extra}${d}</svg>\n`;
+await escribir('/assets/parcela.svg', svg('60 90 1016 835', parcela));
+await escribir('/assets/casa.svg', svg('60 90 1016 835', `<path d="${casa}"/>`));
+await escribir('/assets/icono.svg', svg('330 122 675 675', `<path d="${casa}"/>`, '<style>path{fill:#000}@media(prefers-color-scheme:dark){path{fill:#fff}}</style>'));
+await escribir('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+await escribir('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+await escribir('/.nojekyll', '');
+console.log(`${urls.length + 1} páginas generadas en docs/`);

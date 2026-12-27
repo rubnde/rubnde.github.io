@@ -1,0 +1,59 @@
+{
+  "titular": {
+    "es": "Soy arquitecto. Trabajo con edificios que ya existen y con otros que aún no.",
+    "en": "I am an architect. I work with buildings that already exist and others that do not yet."
+  },
+  "texto": {
+    "es": [
+      "Estudié el grado en la ETSAVA de Valladolid y el máster habilitante en la ETSAV de València. Desde entonces he pasado por estudios de Valladolid haciendo proyectos básicos y de ejecución, dirección facultativa, concursos e infografías.",
+      "En Heritarq me he dedicado al patrimonio: el predosier para ampliar la inscripción de la obra de Antoni Gaudí en la Lista del Patrimonio Mundial y análisis de impacto patrimonial en Las Médulas y el Camino de Santiago.",
+      "También hago fotografía, diseño gráfico y mobiliario."
+    ],
+    "en": [
+      "I took my degree at ETSAVA in Valladolid and my professional master's at ETSAV in València. Since then I have worked in Valladolid practices on basic and construction projects, site supervision, competitions and visualisation.",
+      "At Heritarq I focused on heritage: the preliminary dossier to extend the World Heritage listing of the Works of Antoni Gaudí, and heritage impact assessments at Las Médulas and the Camino de Santiago.",
+      "I also work in photography, graphic design and furniture."
+    ]
+  },
+  "experiencia": [
+    {"fecha": "2025–2026", "titulo": {"es": "Arquitecto en Heritarq, patrimonio y arquitectura", "en": "Architect at Heritarq, heritage and architecture"},
+     "detalle": {"es": ["Predosier para la ampliación en la Lista del Patrimonio Mundial del bien seriado «La obra de Antoni Gaudí».", "Análisis de impacto patrimonial en Las Médulas y el Camino de Santiago.", "Dirección facultativa de una vivienda unifamiliar."],
+                 "en": ["Preliminary dossier to extend the serial World Heritage property “Works of Antoni Gaudí”.", "Heritage impact assessments at Las Médulas and the Camino de Santiago.", "Site supervision of a single-family house."]}},
+    {"fecha": "2024–2025", "titulo": {"es": "Delineante proyectista en NoMade Espacio de Arquitectura", "en": "Design draughtsman at NoMade Espacio de Arquitectura"},
+     "detalle": {"es": ["Proyectos básicos y de ejecución: rehabilitación de edificios residenciales, centros sociales, viviendas unifamiliares y un restaurante.", "Infografías con Lumion."],
+                 "en": ["Basic and construction projects: refurbishment of residential buildings, community centres, single-family houses and a restaurant.", "Visualisation with Lumion."]}},
+    {"fecha": "2023–2024", "titulo": {"es": "Arquitecto en AMAS4arquitectura", "en": "Architect at AMAS4arquitectura"},
+     "detalle": {"es": ["Proyecto de ejecución de una residencia y centro social.", "Dirección facultativa en la bodega Ossian, INTRAS y la residencia y centro social.", "Concurso del polideportivo La Victoria.", "Infografías con Lumion."],
+                 "en": ["Construction project for a care home and community centre.", "Site supervision at the Ossian winery, INTRAS, and the care home and community centre.", "Competition entry for the La Victoria sports centre.", "Visualisation with Lumion."]}},
+    {"fecha": "2021–2022", "titulo": {"es": "Prácticas en c/:espacio en blanco", "en": "Internship at c/:espacio en blanco"},
+     "detalle": {"es": ["Proyectos básicos y de ejecución de rehabilitación de vivienda unifamiliar.", "Página web, certificados energéticos e infografías con V-Ray."],
+                 "en": ["Basic and construction projects for the refurbishment of a single-family house.", "Website, energy certificates and visualisation with V-Ray."]}},
+    {"fecha": "2022", "titulo": {"es": "Diseñador gráfico del festival Astromona Fest22", "en": "Graphic designer for the Astromona Fest22 festival"},
+     "detalle": {"es": ["Imagen corporativa y diseño para web y redes sociales."], "en": ["Visual identity and design for web and social media."]}}
+  ],
+  "formacion": [
+    {"fecha": "2022–2023", "titulo": {"es": "Máster Habilitante en Arquitectura", "en": "Professional Master's in Architecture"}, "detalle": {"es": ["ETSAV, Universitat Politècnica de València."], "en": ["ETSAV, Universitat Politècnica de València."]}},
+    {"fecha": "2016–2022", "titulo": {"es": "Grado en Fundamentos de la Arquitectura", "en": "Degree in Architecture"}, "detalle": {"es": ["ETSAVA, Universidad de Valladolid."], "en": ["ETSAVA, Universidad de Valladolid."]}}
+  ],
+  "premios": [
+    {"fecha": "2022", "titulo": {"es": "Tercer premio, Rehabilitación energética 2022", "en": "Third prize, Energy Refurbishment 2022"}, "detalle": {"es": ["Grupo Puma, edición VIII."], "en": ["Grupo Puma, 8th edition."]}},
+    {"fecha": "2019", "titulo": {"es": "Primer premio de ficción, microcortometraje «¿Qué sientes?»", "en": "First prize for fiction, micro short film “¿Qué sientes?”"}, "detalle": {"es": ["Cinefilia, el cine como medio de conocimiento. Universidad de Valladolid y Seminci."], "en": ["Cinefilia, film as a means of knowledge. Universidad de Valladolid and Seminci."]}},
+    {"fecha": "2018", "titulo": {"es": "Segundo premio, The Stand, Cardboard Cell Design", "en": "Second prize, The Stand, Cardboard Cell Design"}, "detalle": {"es": ["ETSAVA, Universidad de Valladolid."], "en": ["ETSAVA, Universidad de Valladolid."]}}
+  ],
+  "cursos": [
+    {"fecha": "2023", "titulo": {"es": "Modelmaking in the Digital Age", "en": "Modelmaking in the Digital Age"}, "detalle": {"es": ["Taller internacional de verano, Atelier La Juntana."], "en": ["International summer workshop, Atelier La Juntana."]}},
+    {"fecha": "2022", "titulo": {"es": "Lo spazio del corpo / Il corpo dello spazio", "en": "Lo spazio del corpo / Il corpo dello spazio"}, "detalle": {"es": ["Taller, Università Iuav di Venezia."], "en": ["Workshop, Università Iuav di Venezia."]}}
+  ],
+  "voluntariado": [
+    {"fecha": "2020–2024", "titulo": {"es": "Organizador de eventos en c/:espacio en blanco", "en": "Event organiser at c/:espacio en blanco"}, "detalle": {"es": ["Eventos y exposiciones artísticas, contenido audiovisual y redes sociales."], "en": ["Events and art exhibitions, audiovisual content and social media."]}}
+  ],
+  "software": [
+    {"es": "Avanzado", "en": "Advanced", "lista": "AutoCAD, SketchUp, Adobe Creative Cloud, V-Ray, Lumion, Microsoft Office"},
+    {"es": "Medio", "en": "Intermediate", "lista": "Presto, CE3X"},
+    {"es": "Básico", "en": "Basic", "lista": "Revit, SAP2000"}
+  ],
+  "idiomas": [
+    {"es": "Español", "en": "Spanish", "nivel": {"es": "Nativo", "en": "Native"}},
+    {"es": "Inglés", "en": "English", "nivel": {"es": "Básico", "en": "Basic"}}
+  ]
+}
