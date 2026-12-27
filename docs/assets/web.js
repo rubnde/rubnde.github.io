@@ -4,21 +4,41 @@ import { ameba } from './ameba.js';
 // Menú: un círculo negro que nace en la esquina
 const menu = document.querySelector('#menu');
 const abrir = document.querySelector('.abrir-menu');
-const circulo = (r) => {
+// Contorno del círculo: cerrado en las tres rayas o justo hasta la esquina más lejana
+const circulo = (abierto) => {
   const c = abrir.querySelector('svg').getBoundingClientRect();
-  return `circle(${r} at ${c.left + c.width / 2}px ${c.top + c.height / 2}px)`;
+  const x = c.left + c.width / 2;
+  const y = c.top + c.height / 2;
+  const r = abierto ? Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) : 0;
+  return `circle(${r}px at ${x}px ${y}px)`;
 };
 async function cerrarMenu() {
   if (menu.dataset.cierra) return;
   menu.dataset.cierra = 'si';
-  if (!quieto) await menu.animate({ clipPath: [circulo('150vmax'), circulo('0px')] }, { duration: 550, easing: 'cubic-bezier(.6, 0, .3, 1)' }).finished;
+  if (!quieto) await menu.animate({ clipPath: [circulo(true), circulo(false)] }, { duration: 550, easing: 'cubic-bezier(.5, 0, .3, 1)' }).finished;
   menu.close();
   delete menu.dataset.cierra;
 }
+
+// Dentro del menú, el cursor es un punto blanco
+const punto = document.createElement('span');
+punto.className = 'punto';
+punto.setAttribute('aria-hidden', 'true');
+punto.hidden = true;
+menu.append(punto);
+const seguir = (e) => {
+  const raton = e.pointerType === 'mouse' && !quieto;
+  punto.hidden = !raton;
+  menu.classList.toggle('con-punto', raton);
+  punto.style.translate = `${e.clientX}px ${e.clientY}px`;
+};
+menu.addEventListener('pointermove', seguir);
+menu.addEventListener('pointerleave', () => { punto.hidden = true; });
+
 abrir.addEventListener('click', (e) => {
   e.preventDefault();
   menu.showModal();
-  if (!quieto) menu.animate({ clipPath: [circulo('0px'), circulo('150vmax')] }, { duration: 900, easing: 'cubic-bezier(.6, 0, .2, 1)' });
+  if (!quieto) menu.animate({ clipPath: [circulo(false), circulo(true)] }, { duration: 850, easing: 'cubic-bezier(.45, .1, .5, 1)' });
 });
 menu.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); cerrarMenu(); });
 menu.addEventListener('cancel', (e) => { e.preventDefault(); cerrarMenu(); });

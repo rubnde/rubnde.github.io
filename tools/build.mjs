@@ -16,6 +16,13 @@ const medidas = {};
 for (const p of Object.keys(imagenes)) medidas[p] = await leer(`docs/assets/img/${p}/medidas.json`);
 
 const casa = comoSvg(CASA);
+// Iconos del menú, macizos, en una rejilla de 24
+const ICONOS = {
+  correo: 'M1 4h22v1.6l-11 7.6L1 5.600zM1 8l11 7.600L23 8v12H1z',
+  telefono: 'M6 1h12v22H6zM8 4v13h8V4zM11 19v2h2v-2z',
+  linkedin: 'M1 1h22v22H1zM5 9.500V19h3V9.500zM5 5v2.800h3V5zM10 9.500V19h3v-5c0-1.500.7-2.300 1.900-2.300S16.500 12.500 16.500 14v5h3v-5.600c0-2.700-1.500-4.100-3.500-4.100-1.400 0-2.400.6-3 1.500V9.500z',
+  instagram: 'M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zM7 3a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4zM12 6.500a5.500 5.500 0 1 0 0 11a5.500 5.500 0 0 0 0-11zM12 8.500a3.500 3.500 0 1 1 0 7a3.500 3.500 0 0 1 0-7zM16.700 5.200h2.200v2.200h-2.200z',
+};
 const LANGS = ['es', 'en'];
 const RUTAS = {
   es: { inicio: '/', sobre: '/sobre-mi/', proyectos: '/proyectos/', contacto: '/contacto/' },
@@ -83,17 +90,19 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 ${cuerpo}
 </main>
 <dialog class="menu" id="menu" aria-label="${t.menu}">
-<div class="menu-barra">
-<a class="logo" href="${ruta(lang, 'inicio')}">${marca}<span translate="no">${site.nombre}</span></a>
-<form method="dialog"><button>${t.cerrar}<svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg></button></form>
-</div>
+<a class="menu-logo" href="${ruta(lang, 'inicio')}" aria-label="${site.nombre}">${marca}</a>
+<form method="dialog"><button class="cerrar-menu" aria-label="${t.cerrar}"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M2 2l20 20M22 2L2 22"/></svg></button></form>
 <nav aria-label="${t.menu}">
-${enlaces.map((e, i) => `<a class="boton-menu s-${e}" style="--i:${i}" href="${ruta(lang, e)}"${e === seccion ? ' aria-current="true"' : ''}><span>${t[e]}</span></a>`).join('\n')}
+${enlaces.map((e, i) => `<a class="enlace-menu s-${e}" style="--i:${i}" href="${ruta(lang, e)}"${e === seccion ? ' aria-current="true"' : ''}><span class="numero" aria-hidden="true">00${i + 1}<span class="copia" data-texto="00${i + 1}"></span></span><span class="texto">${t[e]}<span class="copia" data-texto="${t[e]}" aria-hidden="true"></span></span></a>`).join('\n')}
 </nav>
-<ul class="menu-redes">
-<li><a href="mailto:${site.email}">${site.email}</a></li>
-<li><a href="${site.instagram}">Instagram</a></li>
-<li><a href="${site.linkedin}">LinkedIn</a></li>
+<p class="menu-ficha"><span>${site.nombre}</span><br>${t.oficio}</p>
+<ul class="menu-util">
+${[
+    ['correo', `mailto:${site.email}`, t.email],
+    ['telefono', `tel:${site.telefono.replaceAll(' ', '')}`, t.telefono],
+    ['linkedin', site.linkedin, 'LinkedIn'],
+    ['instagram', site.instagram, 'Instagram'],
+  ].map(([icono, href, texto]) => `<li><a href="${href}"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${ICONOS[icono]}"/></svg>${texto}</a></li>`).join('\n')}
 </ul>
 </dialog>
 </body>

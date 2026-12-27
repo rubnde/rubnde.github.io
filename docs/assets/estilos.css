@@ -49,6 +49,8 @@ main:focus { outline: none; }
 .logo { gap: .75rem; min-height: 44px; text-decoration: none; font-weight: 500; }
 .barra-nav { gap: clamp(1.25rem, 3vw, 2.5rem); }
 .barra-nav a { min-height: 44px; gap: .9rem; text-decoration: none; }
+.barra-nav .abrir-menu { gap: 1.5rem; }
+.barra-nav a { font-size: .875rem; font-weight: 500; }
 .barra-nav a:hover { text-decoration: underline; }
 .pase .barra { position: fixed; }
 
@@ -74,38 +76,64 @@ main:focus { outline: none; }
 @keyframes entrar { from { opacity: 0; transform: translateY(1.5rem); } }
 
 /* Menú */
-.menu { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: #000; color: #fff; overflow: auto; }
+.menu { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden auto; }
 .menu::backdrop { background: none; }
-.menu[open] { display: flex; flex-direction: column; }
-.menu :focus-visible { outline-color: #fff; box-shadow: none; }
-.menu-barra { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem var(--margen); }
-.menu .marca { fill: #fff; }
-.menu button { display: flex; align-items: center; gap: .9rem; min-height: 44px; }
-.menu button svg { transition: transform .5s var(--salida); }
-.menu button:hover svg { transform: rotate(90deg); }
-.menu nav { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(.75rem, 2.4vh, 1.5rem); padding: 1rem var(--margen); }
-@property --giro { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
-.boton-menu {
-  --aro: conic-gradient(from var(--giro), var(--a), var(--b), var(--c), var(--a));
-  position: relative; isolation: isolate; display: block; border-radius: 99rem;
-  font-size: clamp(2rem, min(6vw, 8.2vh), 4.75rem); font-weight: 300; line-height: 1; letter-spacing: -.035em;
-  text-decoration: none; transition: transform .6s var(--salida);
+.menu :focus-visible { outline: 2px solid #fff; outline-offset: 6px; box-shadow: none; }
+.menu a { text-decoration: none; }
+.menu-logo { position: absolute; top: 1.25rem; left: var(--margen); }
+.menu-logo svg { display: block; width: 4.25rem; height: auto; fill: #fff; }
+/* La X queda justo donde estaban las tres rayas */
+.cerrar-menu { position: absolute; top: calc(1.25rem - 10px); right: calc(var(--margen) - 16px); width: 64px; height: 64px; display: grid; place-items: center; }
+.cerrar-menu::before { content: ""; position: absolute; inset: 0; border: 1px solid #fff; border-radius: 50%; transform: scale(.3); opacity: 0; transition: transform .45s cubic-bezier(.075, .82, .165, 1), opacity .3s; }
+.cerrar-menu:hover::before, .cerrar-menu:focus-visible::before { transform: none; opacity: 1; }
+.cerrar-menu:focus-visible { outline: none; }
+.menu[open] .cerrar-menu svg { animation: cruzar .6s var(--salida); }
+@keyframes cruzar { from { transform: rotate(-90deg) scale(.6); } }
+.menu nav {
+  position: absolute; top: 12rem; left: max(12.4vw, calc(var(--margen) + 6rem));
+  display: grid; grid-template: repeat(3, 4.7rem) / max-content max-content; grid-auto-flow: column;
+  gap: clamp(2rem, calc((100dvh - 28rem) / 3), 4.7rem) clamp(4rem, 9vw, 10rem);
 }
-.boton-menu span { display: block; padding: .3em .75em .38em; border: 1px solid #fff; border-radius: inherit; background: #000; transition: border-color .3s; }
-/* Aro nítido y halo difuminado */
-.boton-menu::before, .boton-menu::after { content: ""; position: absolute; z-index: -1; border-radius: inherit; background: var(--aro); opacity: 0; transition: opacity .45s; }
-.boton-menu::before { inset: -2px; }
-.boton-menu::after { inset: -14px; filter: blur(22px); }
-.boton-menu:hover, .boton-menu:focus-visible { transform: translateX(1.25rem); animation: girar 3s linear infinite; }
-.boton-menu:hover span, .boton-menu:focus-visible span { border-color: transparent; }
-.boton-menu:hover::before, .boton-menu:focus-visible::before, .boton-menu[aria-current]::before { opacity: 1; }
-.boton-menu:hover::after, .boton-menu:focus-visible::after { opacity: .95; }
-.boton-menu[aria-current] span { border-color: transparent; }
-@keyframes girar { to { --giro: 360deg; } }
-.menu[open] .boton-menu span { animation: entrar .7s var(--salida) calc(.3s + var(--i) * 80ms) backwards; }
-.menu-redes { display: flex; flex-wrap: wrap; gap: .25rem 2rem; padding: 1rem var(--margen) 1.5rem; }
-.menu[open] .menu-redes { animation: entrar .7s var(--salida) .7s backwards; }
-.menu-redes a { display: inline-block; padding-block: .6rem; }
+.enlace-menu { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly; transition: color .2s; }
+.numero, .texto { position: relative; display: block; }
+.numero { font-size: .75rem; font-weight: 600; line-height: 1.25; letter-spacing: .03em; }
+.texto { font-size: clamp(2.125rem, 3vw, 3.75rem); font-weight: 300; line-height: 1.13; letter-spacing: -.03em; }
+/* Al pasar el cursor, una copia con el degradado de la sección entra desde la izquierda */
+.copia { position: absolute; top: 0; left: 0; overflow: hidden; pointer-events: none; transform: translateX(-101%); transition: transform .45s cubic-bezier(.075, .82, .165, 1); }
+.copia::before {
+  content: attr(data-texto); display: block; width: max-content;
+  background: linear-gradient(100deg, var(--a), var(--b), var(--c), var(--a)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transform: translateX(100%); transition: transform .45s cubic-bezier(.075, .82, .165, 1);
+}
+.enlace-menu:focus-visible { color: transparent; }
+.enlace-menu:focus-visible .copia, .enlace-menu:focus-visible .copia::before { transform: none; }
+.enlace-menu:focus-visible .copia::before { animation: correr 4s linear infinite; }
+@media (hover: hover) {
+  .enlace-menu:hover { color: transparent; transition: color .3s cubic-bezier(.075, .82, .165, 1) .15s; }
+  .enlace-menu:hover .copia, .enlace-menu:hover .copia::before { transform: none; }
+  .enlace-menu:hover .copia::before { animation: correr 4s linear infinite; }
+}
+@keyframes correr { to { background-position: 150% 0; } }
+.menu-util { position: absolute; top: 12rem; left: 79vw; display: grid; gap: 1.6rem; }
+.menu-util a { display: flex; align-items: center; gap: .75rem; min-height: 44px; font-size: .8125rem; font-weight: 500; }
+.menu-util a:hover { text-decoration: underline; }
+.menu-util li:nth-child(n+3) { position: relative; top: 1.4rem; }
+.menu-ficha { display: none; }
+.menu[open] .enlace-menu { animation: entrar .6s var(--salida) calc(.35s + var(--i) * 110ms) backwards; }
+.menu[open] :is(.menu-util, .menu-ficha) { animation: entrar .6s var(--salida) .85s backwards; }
+/* Punto blanco que hace de cursor dentro del menú */
+.punto { position: fixed; z-index: 3; top: -10px; left: -10px; width: 20px; height: 20px; border-radius: 50%; background: #fff; pointer-events: none; transition: scale .3s var(--salida); }
+.menu:has(:is(a, .cerrar-menu):hover) .punto { scale: .5; }
+.con-punto, .con-punto * { cursor: none; }
+@media (max-width: 900px) {
+  .menu nav { position: static; margin: 6.5rem 13vw 0; grid-template: none / max-content; grid-auto-flow: row; gap: clamp(.5rem, 2.2dvh, 1.5rem); }
+  .menu-logo svg { width: 3.25rem; }
+  .enlace-menu { min-height: 3.75rem; }
+  .menu-ficha { display: block; margin: clamp(1.5rem, 6dvh, 4rem) 13vw 0; font-size: .8125rem; font-weight: 500; line-height: 1.45; text-transform: uppercase; }
+  .menu-ficha span { color: #c9bdbe; }
+  .menu-util { position: static; grid-template-columns: max-content max-content; gap: .25rem 2.5rem; margin: 1rem 13vw 1.5rem; }
+  .menu-util li:nth-child(n+3) { top: 0; }
+}
 
 /* Portada */
 .planta { position: fixed; z-index: -1; top: 50%; right: -4vw; width: min(76vw, 122vh); aspect-ratio: 1086 / 905; transform: translateY(-50%); animation: abrir 1.2s var(--salida); }
